@@ -1,26 +1,214 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Surfaces */
+  --color-paper: #f8f8f6;      /* page background (warm off-white) */
+  --color-surface: #ffffff;    /* cards */
+  --color-fog: #f4f4f2;        /* alt section / soft fill */
+  --color-smoke: #e5e7eb;      /* borders & hairlines */
+
+  /* Type */
+  --color-ink: #111111;        /* primary headings */
+  --color-ink-soft: #1f1f1f;   /* secondary headings */
+  --color-graphite: #444444;   /* body text */
+  --color-muted: #6b7280;      /* muted text */
+  --color-mist: #8a8a8a;       /* captions & labels */
+
+  /* Accent (used sparingly) */
+  --color-accent: #2563eb;
+  --color-accent-bright: #60a5fa; /* accent tint for text on dark surfaces */
+  --color-accent-deep: #1d4ed8;
+
+  /* Dark navigation surface */
+  --color-night: #1e1e20;
+  --color-night-soft: #26262a;
+  --color-night-muted: #cfcfcf;
+
+  /* Soft layered shadows — elevated, not glowing */
+  --shadow-soft: 0 1px 2px rgba(17, 17, 17, 0.05), 0 6px 16px -8px rgba(17, 17, 17, 0.08);
+  --shadow-lift: 0 2px 4px rgba(17, 17, 17, 0.06), 0 16px 40px -16px rgba(17, 17, 17, 0.14);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: initial;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv01";
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (pointer: fine) {
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button,
+  body.has-cursor [role="button"],
+  body.has-cursor input,
+  body.has-cursor textarea,
+  body.has-cursor select {
+    cursor: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-smoke);
+  border-radius: 99px;
+  border: 3px solid var(--color-paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mist);
+}
+
+/* ---------- Utilities ---------- */
+
+@layer utilities {
+  /* Micro label — tiny mono uppercase (AA-safe) */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Editorial display serif italic accent */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* One blue accent underline for links */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    padding-bottom: 2px;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* hairline border */
+  .hairline {
+    border-color: var(--color-smoke);
+  }
+
+  /* Fine grain overlay */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  /* Soft warm lighting — subtle paper-light, no color cast */
+  .light-wash {
+    background:
+      radial-gradient(70% 55% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 62%),
+      radial-gradient(45% 40% at 90% 12%, rgba(255, 255, 255, 0.35), transparent 55%);
+  }
+
+  /* Editorial arch mask (portrait) */
+  .mask-arch {
+    border-radius: 999px 999px 0 0 / 140px 140px 0 0;
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(180deg, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, black 70%, transparent 100%);
+  }
+
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .text-outline {
+    -webkit-text-stroke: 1px var(--color-smoke);
+    color: transparent;
+  }
+
+  /* Film-grain shimmer (very subtle, for hero) */
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
