@@ -61,7 +61,7 @@ export function Portrait({
               fetchPriority={priority ? "high" : "auto"}
               onError={() => setFailed(true)}
               draggable={false}
-              className="absolute inset-0 h-full w-full object-cover will-change-transform transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+              className="absolute inset-0 h-full w-full object-cover object-top will-change-transform transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
             />
           ) : (
             <Placeholder />

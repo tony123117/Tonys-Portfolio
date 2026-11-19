@@ -4,39 +4,29 @@ import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { FiArrowUpRight, FiMinus } from "react-icons/fi";
 import { SKILL_GROUPS } from "@/lib/data";
-import { SectionHeading, Reveal, EASE } from "@/components/primitives";
+import { SectionHeading, Reveal, Chip, EASE } from "@/components/primitives";
 import { cn } from "@/lib/utils";
-
-function hashToWidth(name: string) {
-  let h = 0;
-  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
-  return 40 + (h % 61);
-}
 
 function CapabilityDiagram({ skills }: { skills: readonly string[] }) {
   return (
     <div className="flex flex-col gap-3">
-      {skills.map((s, i) => {
-        const width = hashToWidth(s);
-        return (
-          <div key={s} className="flex items-center gap-4">
-            <span className="w-6 font-mono text-[10px] uppercase tracking-wider text-muted">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="w-40 shrink-0 text-sm font-medium text-ink sm:w-48">{s}</span>
-            <div className="relative h-px flex-1 overflow-hidden bg-smoke">
-              <motion.div
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 1, ease: EASE, delay: i * 0.05 }}
-                style={{ width: `${width}%`, transformOrigin: "left" }}
-                className="absolute inset-y-0 left-0 bg-ink"
-              />
-            </div>
+      {skills.map((s, i) => (
+        <div key={s} className="flex items-center gap-4">
+          <span className="w-6 font-mono text-[10px] uppercase tracking-wider text-muted">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <span className="w-40 shrink-0 text-sm font-medium text-ink sm:w-48">{s}</span>
+          <div className="relative h-px flex-1 overflow-hidden bg-smoke">
+            <motion.div
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 1, ease: EASE, delay: i * 0.05 }}
+              className="absolute inset-0 origin-left bg-ink"
+            />
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
   );
 }
@@ -53,14 +43,15 @@ export function Skills() {
           label="Capabilities"
           title={
             <>
-              Seven systems, <span className="serif-accent text-ink">one operator</span>
+              A practical <span className="serif-accent text-ink">toolkit</span>
             </>
           }
         />
 
         <Reveal>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-graphite">
-            Select a capability to see the tooling behind it. Filter the noise, keep the craft.
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-graphite">
+            Select a capability to see the tools behind it. Most groups are part of my day-to-day
+            work; the group marked Familiar is technology I&apos;m still getting to know.
           </p>
         </Reveal>
 
@@ -92,6 +83,11 @@ export function Skills() {
                   >
                     {g.name}
                   </span>
+                  {g.level === "familiar" && (
+                    <Chip className="inline-flex shrink-0 border-smoke bg-paper px-2 py-0.5 text-[9px] uppercase tracking-wider text-muted sm:px-3 sm:py-1 sm:text-[10px]">
+                      Familiar
+                    </Chip>
+                  )}
                   <span className="hidden max-w-xs text-sm leading-snug text-graphite md:block">
                     {g.skills.slice(0, 4).join(" · ")}
                   </span>
@@ -111,6 +107,9 @@ export function Skills() {
                     >
                       <div className="grid gap-10 px-6 pb-12 sm:px-14 lg:grid-cols-2 lg:gap-16">
                         <div>
+                          <span className="label mb-3 block">
+                            {g.level === "familiar" ? "Working familiarity" : "Primary practice"}
+                          </span>
                           <p className="max-w-md text-lg leading-relaxed text-ink-soft">
                             {g.description}
                           </p>
@@ -126,7 +125,7 @@ export function Skills() {
                           </div>
                         </div>
                         <div className="rounded-2xl border border-smoke bg-surface p-7 shadow-soft sm:p-9">
-                          <span className="label mb-6 block">Capability map</span>
+                          <span className="label mb-6 block">Tools in this group</span>
                           <CapabilityDiagram skills={g.skills} />
                         </div>
                       </div>

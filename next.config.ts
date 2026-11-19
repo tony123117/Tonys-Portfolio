@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import path from "node:path";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: __dirname,
@@ -7,3 +6,5 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
 };
+
+export default nextConfig;

@@ -11,7 +11,7 @@ import {
 } from "framer-motion";
 import { FiArrowDownRight } from "react-icons/fi";
 import { EXPERIENCE } from "@/lib/data";
-import { SectionHeading, Counter, Chip, EASE } from "@/components/primitives";
+import { SectionHeading, Chip, EASE } from "@/components/primitives";
 import { cn } from "@/lib/utils";
 
 export function Experience() {
@@ -124,10 +124,9 @@ export function Experience() {
                             </div>
                           </div>
                           <div className="flex shrink-0 items-center gap-3">
-                            <span className="font-sans text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-                              <Counter value={e.stat.value} suffix={e.stat.suffix} />
+                            <span className="serif-accent max-w-44 text-xl leading-snug text-ink sm:text-2xl">
+                              {e.focus}
                             </span>
-                            <span className="label max-w-20 leading-tight">{e.stat.label}</span>
                             <FiArrowDownRight className="text-mist transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
                           </div>
                         </div>

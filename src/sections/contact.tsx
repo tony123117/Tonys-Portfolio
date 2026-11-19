@@ -51,7 +51,7 @@ export function Contact() {
           label="Contact"
           title={
             <>
-              Let&apos;s make something <span className="serif-accent text-ink">worth building</span>
+              Let&apos;s build something <span className="serif-accent text-ink">useful</span>
             </>
           }
         />
@@ -67,9 +67,9 @@ export function Contact() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-8 max-w-sm text-lg leading-relaxed text-ink-soft">
-                  Have a project, a role or an idea that needs{" "}
-                  <span className="serif-accent text-ink">a careful hand?</span> My inbox is open —
-                  I reply within 48 hours.
+                  Have a project, a role or an idea you&apos;d like to{" "}
+                  <span className="serif-accent text-ink">talk through?</span> Send a note — I&apos;ll
+                  get back to you as soon as I can.
                 </p>
               </Reveal>
               <Reveal delay={0.18}>
@@ -170,8 +170,8 @@ export function Contact() {
           className="mt-28 flex flex-col gap-6 border-t border-smoke pt-8 sm:mt-36 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
-            <p className="serif-accent text-3xl text-ink sm:text-4xl">Anthony Arum</p>
-            <p className="label mt-2">Full Stack Developer · AI Engineer</p>
+            <p className="serif-accent text-3xl text-ink sm:text-4xl">{PROFILE.name}</p>
+            <p className="label mt-2">{PROFILE.role.replace(" & ", " · ")}</p>
           </div>
           <div className="flex items-center gap-2">
             {SOCIALS.map((s) => (

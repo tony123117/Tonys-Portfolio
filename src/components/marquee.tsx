@@ -1,11 +1,11 @@
 const WORDS = [
-  "Design",
-  "Engineering",
+  "Frontend",
+  "Backend",
   "AI",
-  "Motion",
-  "Typography",
-  "Performance",
-  "Craft",
+  "Design",
+  "Teaching",
+  "Learning",
+  "Product",
 ] as const;
 
 function Group({ hidden }: { hidden?: boolean }) {

@@ -10,7 +10,7 @@ import {
   AnimatePresence,
 } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
-import { MILESTONES, COUNTERS, PROFILE } from "@/lib/data";
+import { ABOUT, MILESTONES, COUNTERS } from "@/lib/data";
 import {
   SectionHeading,
   Reveal,
@@ -45,7 +45,7 @@ export function About() {
           label="About"
           title={
             <>
-              A quiet story of <span className="serif-accent text-ink">building</span>
+              A practical story of <span className="serif-accent text-ink">building</span>
             </>
           }
         />
@@ -61,17 +61,9 @@ export function About() {
               </Reveal>
               <Reveal delay={0.15}>
                 <div className="mt-8 max-w-md">
-                  <p className="text-lg leading-relaxed text-ink-soft">
-                    I&apos;m <span className="font-medium text-ink">{PROFILE.firstName}</span> — I
-                    turn complex problems into{" "}
-                    <span className="serif-accent text-ink">quiet, precise products</span> that
-                    people trust and remember.
-                  </p>
-                  <p className="mt-4 text-base leading-relaxed text-graphite">
-                    My work lives at the intersection of engineering, motion and intelligence —
-                    a full-stack developer who cares about the last millisecond and the first
-                    impression equally.
-                  </p>
+                  <p className="text-lg leading-relaxed text-ink-soft">{ABOUT.intro}</p>
+                  <p className="mt-4 text-base leading-relaxed text-graphite">{ABOUT.approach}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-muted">{ABOUT.start}</p>
                 </div>
               </Reveal>
             </div>
@@ -91,7 +83,7 @@ export function About() {
                   const isActive = active === i;
                   return (
                     <motion.button
-                      key={m.year}
+                      key={`${m.year}-${m.title}`}
                       onClick={() => setActive(i)}
                       data-cursor="hover"
                       initial={{ opacity: 0, y: 24 }}
@@ -143,15 +135,18 @@ export function About() {
                                 <p className="max-w-lg text-[15px] leading-relaxed text-graphite">
                                   {m.text}
                                 </p>
-                                <div className="flex shrink-0 flex-col gap-1">
-                                  <span className="font-sans text-3xl font-medium tracking-tight text-ink">
-                                    <Counter
-                                      value={m.stat.value}
-                                      decimals={m.stat.value % 1 !== 0 ? 1 : 0}
-                                      suffix={m.stat.suffix}
-                                    />
-                                  </span>
-                                  <span className="label">{m.stat.label}</span>
+                                <div className="flex shrink-0 flex-col gap-2 sm:max-w-[180px] sm:items-end">
+                                  <span className="label">Focus</span>
+                                  <div className="flex flex-wrap gap-1.5 sm:justify-end">
+                                    {m.focus.map((item) => (
+                                      <span
+                                        key={item}
+                                        className="rounded-full border border-smoke bg-paper px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-ink-soft"
+                                      >
+                                        {item}
+                                      </span>
+                                    ))}
+                                  </div>
                                 </div>
                               </div>
                             </motion.div>

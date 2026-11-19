@@ -53,7 +53,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            <span className="label">{PROFILE.availability}</span>
+            <span className="label">{PROFILE.availabilityShort}</span>
           </motion.div>
 
           <h1 className="font-sans text-[clamp(3.2rem,11vw,9rem)] font-medium leading-[0.92] tracking-[-0.045em] text-ink">
@@ -104,13 +104,6 @@ export function Hero() {
             >
               Contact
             </MagneticButton>
-            <a
-              href={PROFILE.resume}
-              data-cursor="hover"
-              className="group flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-graphite transition-colors hover:text-ink"
-            >
-              <span className="link-underline">Download résumé</span>
-            </a>
           </motion.div>
         </motion.div>
 
@@ -152,7 +145,7 @@ export function Hero() {
       >
         <div className="hidden items-center gap-8 sm:flex">
           <span className="label">{PROFILE.location}</span>
-          <span className="label">Est. 2018</span>
+          <span className="label">Coding since 2023</span>
         </div>
         <span className="label flex items-center gap-2">
           Scroll

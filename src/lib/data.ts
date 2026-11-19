@@ -4,18 +4,31 @@ export const PROFILE = {
   lastName: "Arum",
   initials: "AA",
   tagline:
-    "I design and build digital products where engineering precision meets quiet, cinematic detail.",
+    "I build practical websites and web applications, from the interface people use to the systems behind it.",
   role: "Full Stack Developer & AI Engineer",
-  location: "Lagos · Remote worldwide",
-  availability: "Available for select projects",
-  email: "hello@anthonyarum.dev",
-  image: "/me.jpg",
+  location: "Enugu, Nigeria",
+  availability: "Open to remote opportunities, collaborations and interesting projects.",
+  availabilityShort: "Open to remote work",
+  email: "Arum200909@gmail.com",
+  image: "/tony.png",
   resume: "/resume.pdf",
+  github: "https://github.com/tony123117",
+  linkedin: "https://linkedin.com/in/tonyarum",
+  x: "https://x.com/anthonyarum",
+};
+
+export const ABOUT = {
+  intro:
+    "I'm a software developer with an interest in building practical digital products and solving real-world problems through technology. My work spans frontend and backend development, database design, API integration and AI-powered applications.",
+  approach:
+    "I also have a strong interest in UI/UX design and technology education. Beyond writing code, I enjoy understanding how products work, improving how people interact with them and sharing what I learn with others.",
+  start:
+    "I started coding in 2023 and have continued developing my skills through independent projects, professional experience, collaboration and continuous learning.",
 };
 
 export const ROLES = [
   "Full Stack Developer",
-  "Frontend Engineer",
+  "Frontend Developer",
   "Backend Developer",
   "AI Developer",
   "Technology Instructor",
@@ -29,291 +42,534 @@ export const NAV_LINKS = [
 ] as const;
 
 export const SOCIALS = [
-  { label: "GitHub", handle: "@anthonyarum", url: "https://github.com/anthonyarum" },
-  { label: "LinkedIn", handle: "/in/anthonyarum", url: "https://linkedin.com/in/anthonyarum" },
-  { label: "X", handle: "@anthonyarum", url: "https://x.com/anthonyarum" },
+  { label: "GitHub", handle: "@tony123117", url: PROFILE.github },
+  { label: "LinkedIn", handle: "/in/tonyarum", url: PROFILE.linkedin },
+  { label: "X", handle: "@anthonyarum", url: PROFILE.x },
   { label: "Email", handle: PROFILE.email, url: `mailto:${PROFILE.email}` },
 ] as const;
 
 export const COUNTERS = [
-  { value: 6, suffix: "+", label: "Years building" },
-  { value: 25, suffix: "+", label: "Projects shipped" },
-  { value: 8, suffix: "+", label: "Technologies mastered" },
-  { value: 500, suffix: "+", label: "Students mentored" },
+  { value: 3, suffix: "+", label: "Years learning & building" },
+  { value: 8, suffix: "+", label: "Projects built & explored" },
+  { value: 20, suffix: "+", label: "Technologies used" },
+  { value: 500, suffix: "+", label: "Students reached" },
 ] as const;
 
-export const MILESTONES = [
-  {
-    year: "2018",
-    title: "First line of code",
-    text: "Opened a browser's inspect panel out of curiosity and never looked back — starting with raw HTML and CSS, and falling for how code becomes pixels.",
-    stat: { value: 1, suffix: "x", label: "curiosity ignited" },
-  },
-  {
-    year: "2019",
-    title: "First real client",
-    text: "Built a restaurant website from scratch. Learned that shipping beats perfecting, and that a restaurant's story matters as much as its menu.",
-    stat: { value: 1, suffix: "", label: "first paid project" },
-  },
-  {
-    year: "2020",
-    title: "Going deep on the stack",
-    text: "Studied databases, APIs and server architecture. The back end stopped being a mystery and became the engine room I love to tune.",
-    stat: { value: 40, suffix: "%", label: "more apps shipped" },
-  },
-  {
-    year: "2021",
-    title: "Fintech — VTU Wallet",
-    text: "Engineered a VTU wallet system handling payments, airtime and data bundles — my first taste of real-time systems, ledgers and transactional integrity.",
-    stat: { value: 99.9, suffix: "%", label: "transaction uptime" },
-  },
-  {
-    year: "2022",
-    title: "Full-stack at scale",
-    text: "Shipped school, e-commerce and content platforms end-to-end, owning everything from database schema to the last hover state.",
-    stat: { value: 12, suffix: "+", label: "full platforms" },
-  },
+export type Milestone = {
+  year: string;
+  title: string;
+  text: string;
+  focus: readonly string[];
+};
+
+export const MILESTONES: readonly Milestone[] = [
   {
     year: "2023",
-    title: "Design × code",
-    text: "Started treating interfaces as scenes — motion, depth and storytelling became part of my engineering vocabulary.",
-    stat: { value: 3, suffix: "×", label: "better retention" },
+    title: "The beginning",
+    text: "Started learning web development, exploring HTML, CSS and the fundamentals of programming. Discovered an interest in building digital experiences and gradually developed a serious interest in software engineering.",
+    focus: ["HTML", "CSS", "Fundamentals"],
   },
   {
     year: "2024",
-    title: "AI products",
-    text: "Built AI-driven features — LLM pipelines, retrieval over custom knowledge, and agentic tools that feel like magic but run on solid engineering.",
-    stat: { value: 70, suffix: "%", label: "less manual work" },
+    title: "From learning to building",
+    text: "Expanded into JavaScript and practical frontend development. Started building projects, experimenting with development tools and learning how to turn ideas into working websites and applications.",
+    focus: ["JavaScript", "Frontend", "Projects"],
+  },
+  {
+    year: "2024 — 2025",
+    title: "Professional development",
+    text: "Started gaining professional experience, contributing to real projects and developing a better understanding of software development workflows, client requirements and maintainable code.",
+    focus: ["Client work", "Workflow", "Collaboration"],
   },
   {
     year: "2025",
-    title: "Teaching technology",
-    text: "Mentored 500+ students across bootcamps and communities. The best way to truly learn something is to explain it to others.",
-    stat: { value: 500, suffix: "+", label: "students mentored" },
+    title: "Full-stack development",
+    text: "Expanded into backend development, databases, APIs, authentication and application architecture. Began approaching software development with a broader understanding of how frontend and backend systems work together.",
+    focus: ["Backend", "Databases", "APIs"],
+  },
+  {
+    year: "2025",
+    title: "Design and user experience",
+    text: "Developed a stronger interest in UI/UX design, Figma, typography, visual communication and motion. Started paying closer attention to how design decisions affect the usability of software.",
+    focus: ["Figma", "Typography", "Motion"],
+  },
+  {
+    year: "2025 — 2026",
+    title: "Technology education",
+    text: "Continued teaching and mentoring students in web development, programming, graphic design and creative technology.",
+    focus: ["Teaching", "Mentoring", "Creative tech"],
   },
   {
     year: "2026",
-    title: "InkVerse",
-    text: "Building InkVerse — an AI-native creative platform where words meet intelligence. The site you're exploring now is its sibling.",
-    stat: { value: 12, suffix: "k", label: "users and growing" },
+    title: "AI and product development",
+    text: "Started exploring AI engineering, LLM integrations, AI-powered workflows and intelligent software applications.",
+    focus: ["AI", "LLMs", "Workflows"],
   },
-] as const;
+  {
+    year: "2026",
+    title: "Building more ambitious products",
+    text: "Working on independent software products, improving existing projects and combining software engineering, design thinking and AI.",
+    focus: ["Product", "Design", "Engineering"],
+  },
+];
 
-export const SKILL_GROUPS = [
+export type SkillLevel = "primary" | "familiar";
+
+export type SkillGroup = {
+  id: string;
+  name: string;
+  number: string;
+  level: SkillLevel;
+  description: string;
+  skills: readonly string[];
+};
+
+export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     id: "frontend",
     name: "Frontend",
     number: "01",
+    level: "primary",
     description:
-      "Interfaces with a point of view. I build with React and the Next.js ecosystem, and care as much about the 100ms nobody notices as the headline everyone does.",
-    skills: ["React", "Next.js", "TypeScript", "TailwindCSS", "Framer Motion", "GSAP", "WebGL", "Accessibility"],
+      "I build responsive interfaces with React and Next.js, and use TypeScript and Tailwind CSS to keep them maintainable. I care about accessibility, motion and how a page feels on a slower connection.",
+    skills: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Vite",
+      "Framer Motion",
+    ],
   },
   {
     id: "backend",
     name: "Backend",
     number: "02",
+    level: "primary",
     description:
-      "Scalable APIs, auth, payments and real-time systems. I design for failure, cache aggressively, and ship services that stay up.",
-    skills: ["Node.js", "NestJS", "Express", "GraphQL", "REST", "WebSockets", "Microservices", "Auth"],
+      "I build APIs and server-side features with Node.js and Express, and also work with Python and FastAPI. I have worked with authentication, payments, integrations and the details that keep a service reliable.",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "Python",
+      "FastAPI",
+      "PHP",
+      "REST APIs",
+      "Prisma",
+      "Authentication & authorization",
+      "API integrations",
+    ],
   },
   {
     id: "database",
-    name: "Database",
+    name: "Databases",
     number: "03",
+    level: "primary",
     description:
-      "Schema design, indexing and query optimization for relational and document stores — plus caching layers that keep things fast.",
-    skills: ["PostgreSQL", "MongoDB", "Redis", "Prisma", "Supabase", "SQL", "Indexing"],
-  },
-  {
-    id: "devops",
-    name: "DevOps",
-    number: "04",
-    description:
-      "CI/CD pipelines, containerization and cloud infrastructure that make deploying feel like a non-event.",
-    skills: ["Docker", "GitHub Actions", "Vercel", "AWS", "Linux", "Nginx", "Monitoring"],
+      "I design schemas, write SQL and connect databases to real applications. I have used PostgreSQL, MySQL, MongoDB and Supabase across different projects.",
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "SQL", "Database design"],
   },
   {
     id: "ai",
-    name: "AI",
-    number: "05",
+    name: "AI Development",
+    number: "04",
+    level: "primary",
     description:
-      "LLM-powered features, retrieval pipelines and agentic workflows — grounded, observable and production-grade.",
-    skills: ["OpenAI", "RAG", "LangChain", "Vector Databases", "Prompt Engineering", "Fine-tuning", "Agents"],
+      "I build features with the OpenAI API and have explored RAG, agents and prompt design. I am most interested in AI that solves a clear problem rather than AI added for appearance.",
+    skills: [
+      "OpenAI API",
+      "LLM integration",
+      "Prompt engineering",
+      "AI-assisted development",
+      "RAG",
+      "AI agents",
+      "Workflow automation",
+    ],
+  },
+  {
+    id: "devops",
+    name: "Tools & DevOps",
+    number: "05",
+    level: "primary",
+    description:
+      "The everyday tools I use to ship: Git, GitHub, Linux, Docker, Vercel and GitHub Actions, with some experience deploying to AWS and configuring Nginx.",
+    skills: [
+      "Git",
+      "GitHub",
+      "Linux",
+      "Docker",
+      "Vercel",
+      "GitHub Actions",
+      "AWS",
+      "Nginx",
+    ],
   },
   {
     id: "design",
-    name: "UI Design",
+    name: "UI/UX & Design",
     number: "06",
+    level: "primary",
     description:
-      "From wireframe to design system to shipped motion. I prototype in Figma and obsess over typography, spacing and rhythm.",
-    skills: ["Figma", "Design Systems", "Prototyping", "Motion Design", "Typography", "Color Theory"],
+      "I design in Figma before I build: wireframes, type scales, responsive layouts and simple motion. Design is part of how I think about software, not a finishing touch.",
+    skills: [
+      "Figma",
+      "Wireframing",
+      "Prototyping",
+      "Design systems",
+      "Typography",
+      "Color theory",
+      "Responsive design",
+      "Motion design",
+    ],
+  },
+  {
+    id: "familiar",
+    name: "Other Technologies",
+    number: "07",
+    level: "familiar",
+    description:
+      "Technologies I have used in smaller projects or studied, but would not call my main stack yet. I am comfortable picking them up as a project needs.",
+    skills: ["NestJS", "GraphQL", "Redis", "WebGL", "Microservices"],
   },
   {
     id: "teaching",
-    name: "Teaching",
-    number: "07",
+    name: "Technology Education",
+    number: "08",
+    level: "primary",
     description:
-      "Breaking complex systems into mental models. Bootcamp instructor and community mentor helping people ship their first real app.",
-    skills: ["Mentoring", "Curriculum Design", "Documentation", "Public Speaking", "Code Reviews"],
+      "I teach web development, programming fundamentals and creative technology. I have introduced students to Scratch, Tux Paint, graphic design and responsible AI use.",
+    skills: [
+      "Web development instruction",
+      "Programming fundamentals",
+      "Scratch",
+      "Tux Paint",
+      "Graphic design",
+      "AI literacy",
+      "Responsible AI",
+      "Curriculum development",
+      "Student mentoring",
+    ],
   },
-] as const;
+];
 
-export const PROJECTS = [
+export type ProjectLink = {
+  label: string;
+  href: string;
+  type: "live" | "demo" | "code";
+};
+
+export type MockupVariant = "editor" | "wallet" | "dashboard" | "site";
+
+export type Project = {
+  id: string;
+  name: string;
+  category: string;
+  year: string;
+  role: string;
+  status: string;
+  tagline: string;
+  description: string;
+  tech: readonly string[];
+  notes?: readonly string[];
+  links?: readonly ProjectLink[];
+  linkNote?: string;
+  device: "laptop" | "phone";
+  mockup: MockupVariant;
+};
+
+export const PROJECTS: readonly Project[] = [
   {
     id: "inkverse",
     name: "InkVerse",
-    tagline: "An AI-native writing studio",
-    description:
-      "A calm, premium writing platform where an AI co-author lives inside the editor — suggestions, structure and style that adapt as you type.",
+    category: "AI / Web Application",
     year: "2026",
-    role: "Founding Engineer · Product",
-    category: "AI · Web",
-    tech: ["Next.js", "TypeScript", "OpenAI", "PostgreSQL", "LangChain", "Framer Motion"],
-    stats: [
-      { value: 12, suffix: "k", label: "active users" },
-      { value: 3.4, suffix: "s", label: "avg. latency" },
-      { value: 92, suffix: "%", label: "task automation" },
+    role: "Product Developer",
+    status: "In development",
+    tagline: "Exploring a more intelligent approach to digital writing.",
+    description:
+      "An AI-focused creative writing platform exploring how intelligent assistance can fit naturally into the writing process. The concept brings together writing tools, AI capabilities and a more thoughtful content creation experience.",
+    tech: ["Next.js", "TypeScript", "AI integrations", "PostgreSQL"],
+    notes: [
+      "Exploring where AI assistance genuinely helps the writing process",
+      "Combining a writing workspace with AI-assisted features",
+      "An independent product, still in development",
     ],
-    highlights: [
-      "Real-time collaborative editor with AI inline suggestions",
-      "Retrieval pipeline over a user's library for context-aware writing",
-      "Streaming-first UI with optimistic updates throughout",
-    ],
+    linkNote: "In development — no public link yet.",
     device: "laptop",
+    mockup: "editor",
   },
   {
-    id: "vtu-wallet",
-    name: "VTU Wallet",
-    tagline: "Fintech that never sleeps",
+    id: "mini-vtu-wallet",
+    name: "Mini VTU Wallet",
+    category: "Fintech / Backend Development",
+    year: "2026",
+    role: "Developer",
+    status: "GitHub project",
+    tagline: "A practical implementation of virtual top-up functionality.",
     description:
-      "A virtual top-up wallet handling airtime, data bundles and bill payments — built on a ledger engine designed for correctness and sub-second reconciliation.",
-    year: "2021",
-    role: "Backend Engineer",
-    category: "Fintech · Payments",
-    tech: ["Node.js", "NestJS", "PostgreSQL", "Redis", "WebSockets"],
-    stats: [
-      { value: 99.9, suffix: "%", label: "uptime" },
-      { value: 40, suffix: "ms", label: "txn. latency" },
-      { value: 120, suffix: "k", label: "txns / mo" },
+      "A VTU wallet project focused on exploring the functionality behind digital airtime and data top-ups. The project demonstrates my interest in payment-related systems, backend logic and service integrations.",
+    tech: ["Python", "FastAPI", "MySQL", "SQLAlchemy", "Pydantic"],
+    notes: [
+      "Wallet funding, balance checks and airtime purchases through a REST API",
+      "Webhook confirmation with idempotent transaction updates",
+      "Bearer-token authentication and a documented Postman collection",
+      "Automated tests across the wallet, airtime, webhook and transaction routes",
     ],
-    highlights: [
-      "Double-entry ledger with idempotent, retry-safe payment flows",
-      "USSD and API gateways serving agents and end users",
-      "Redis-backed real-time balance and transaction streaming",
+    links: [
+      {
+        label: "GitHub Repository",
+        href: "https://github.com/tony123117/Mini-Vtu-wallet",
+        type: "code",
+      },
     ],
     device: "phone",
+    mockup: "wallet",
   },
   {
-    id: "school-sites",
-    name: "School Websites",
-    tagline: "Education, elegantly digital",
+    id: "telecom-rca",
+    name: "Telecom RCA Automation System",
+    category: "Automation / Software Engineering",
+    year: "2026",
+    role: "Developer",
+    status: "Demo + repository",
+    tagline: "Bringing structure and automation to telecom root cause analysis.",
     description:
-      "A family of CMS-driven platforms for schools — admissions, results portals and newsrooms — each branded to feel like the campus, online.",
-    year: "2022",
-    role: "Full Stack Developer",
-    category: "EdTech · CMS",
-    tech: ["Next.js", "Sanity", "PostgreSQL", "TailwindCSS", "Redis"],
-    stats: [
-      { value: 8, suffix: "", label: "schools live" },
-      { value: 40, suffix: "k", label: "student results" },
-      { value: 4, suffix: "×", label: "faster load" },
+      "A software project focused on telecom root cause analysis automation. It explores how software can support the investigation and analysis of telecommunications-related issues through structured workflows, bringing availability data, fault notes and report export into one flow.",
+    tech: ["React", "TypeScript", "Supabase", "Google Gemini", "Tailwind CSS"],
+    notes: [
+      "Imports Huawei RNATracker availability data from .xlsb files",
+      "Parses pasted field notes and assists RCA classification",
+      "Supports review, corrections and formatted Excel export",
+      "A demo and repository project, not presented as a production deployment",
     ],
-    highlights: [
-      "Headless CMS so teachers publish without touching code",
-      "Private result portals with role-based access",
-      "Portable theming engine — every school feels unique",
+    links: [
+      {
+        label: "View demo",
+        href: "https://build-your-dream-app-lgk8.vercel.app/",
+        type: "demo",
+      },
+      {
+        label: "GitHub Repository",
+        href: "https://github.com/tony123117/Telecom-RCA-Automation-System",
+        type: "code",
+      },
     ],
     device: "laptop",
+    mockup: "dashboard",
   },
   {
-    id: "restaurant",
-    name: "Restaurant Website",
-    tagline: "A story you can taste",
+    id: "fiesta-agency",
+    name: "Fiesta Agency",
+    category: "Creative Agency / Web Development",
+    year: "2026",
+    role: "Designer & Developer",
+    status: "Live site",
+    tagline: "A digital presence for a creative agency.",
     description:
-      "An interactive menu and reservation experience — photography-led storytelling, live table availability and a booking flow that feels like a five-course meal.",
-    year: "2019",
-    role: "Designer · Developer",
-    category: "Hospitality · Web",
-    tech: ["React", "Node.js", "MongoDB", "Framer Motion", "Stripe"],
-    stats: [
-      { value: 60, suffix: "%", label: "more bookings" },
-      { value: 1.8, suffix: "s", label: "page load" },
-      { value: 5, suffix: "", label: "menu categories" },
+      "A website project designed to give a creative agency a clear digital identity and an engaging online presence. The project brings together layout design, visual presentation and frontend development.",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Supabase"],
+    notes: [
+      "An agency website for events, entertainment and experiences",
+      "Layout, visual direction and frontend implementation",
+      "Responsive pages built around the agency's services and contact flow",
     ],
-    highlights: [
-      "Cinematic, photography-driven layout with scroll storytelling",
-      "Live table availability and online reservations",
-      "Contactless ordering flow that reduces server friction",
+    links: [
+      {
+        label: "View live site",
+        href: "https://fiesta-agency-done.vercel.app/",
+        type: "live",
+      },
+      {
+        label: "GitHub Repository",
+        href: "https://github.com/tony123117/fiesta-agency",
+        type: "code",
+      },
     ],
     device: "laptop",
+    mockup: "site",
   },
-  {
-    id: "farm",
-    name: "Farm Website",
-    tagline: "From field to market",
-    description:
-      "An e-commerce platform connecting farms to buyers — live harvest inventory, transparent pricing and a logistics dashboard tracking every crate.",
-    year: "2023",
-    role: "Full Stack Developer",
-    category: "AgriTech · E-commerce",
-    tech: ["Next.js", "PostgreSQL", "Node.js", "Redis", "TailwindCSS"],
-    stats: [
-      { value: 300, suffix: "+", label: "produce SKUs" },
-      { value: 25, suffix: "%", label: "lower spoilage" },
-      { value: 3, suffix: "d", label: "farm → door" },
-    ],
-    highlights: [
-      "Harvest-to-inventory pipeline with live stock tracking",
-      "Buyer dashboards, price history and bulk ordering",
-      "Logistics view with per-order delivery status",
-    ],
-    device: "laptop",
-  },
-] as const;
+];
 
-export const EXPERIENCE = [
+export const SCHOOL_COLLECTION: Project = {
+  id: "school-websites",
+  name: "School Websites",
+  category: "Education / Web Development",
+  year: "Ongoing",
+  role: "Full Stack Developer / Web Developer",
+  status: "Ongoing collection",
+  tagline: "Building digital experiences for educational institutions.",
+  description:
+    "A collection of school websites and educational platforms developed to give schools a stronger online presence. These projects explore different visual identities, responsive layouts and practical features for educational institutions.",
+  tech: ["React", "TypeScript", "Tailwind CSS", "Responsive design"],
+  notes: [
+    "Each school has its own visual identity and content structure",
+    "Built to work across phones, tablets and desktop screens",
+    "Live links are listed where available",
+  ],
+  device: "laptop",
+  mockup: "site",
+};
+
+export type SchoolWebsite = {
+  name: string;
+  description: string;
+  links: readonly ProjectLink[];
+};
+
+export const SCHOOL_WEBSITES: readonly SchoolWebsite[] = [
   {
-    role: "Founding Engineer",
-    company: "InkVerse",
-    period: "2026 — Present",
-    place: "Remote",
+    name: "Skyview Montessori School",
+    description:
+      "A Montessori school website project, with the source available on GitHub while its public URL is being confirmed.",
+    links: [
+      {
+        label: "View source",
+        href: "https://github.com/tony123117/SKY-VIEW-MONTESSORI-SCHOOL",
+        type: "code",
+      },
+    ],
+  },
+  {
+    name: "Kayla International School",
+    description:
+      "A Montessori school website with admissions, academics, school life and a parent portal.",
+    links: [
+      {
+        label: "Visit website",
+        href: "https://kaylaschools.com/",
+        type: "live",
+      },
+    ],
+  },
+  {
+    name: "Sylvina International School",
+    description:
+      "A school website covering curriculum, programmes, admissions, gallery and contact details.",
+    links: [
+      {
+        label: "Visit website",
+        href: "https://sylvina-international-school.vercel.app/",
+        type: "live",
+      },
+    ],
+  },
+  {
+    name: "Brainchild International School",
+    description:
+      "A nursery and primary school website with admissions information, a student portal and campus tour entry points.",
+    links: [
+      {
+        label: "Visit website",
+        href: "http://brainchildintschools.com/",
+        type: "live",
+      },
+    ],
+  },
+  {
+    name: "Vintage Grace International School",
+    description:
+      "A school website presenting programmes from creche to primary, digital learning, school life and admissions.",
+    links: [
+      {
+        label: "Visit website",
+        href: "https://vintage-grace-international.vercel.app/",
+        type: "live",
+      },
+    ],
+  },
+];
+
+export type Experiment = {
+  id: string;
+  name: string;
+  category: string;
+  status: string;
+  tagline: string;
+  description: string;
+  links: readonly ProjectLink[];
+};
+
+export const EXPERIMENTS: readonly Experiment[] = [
+  {
+    id: "akaraiwe",
+    name: "Akaraiwe Associates",
+    category: "Business Website Concept",
+    status: "Website concept · Live",
+    tagline: "A considered digital presence for a law firm.",
+    description:
+      "A business website concept exploring a clear, credible online presence for a professional services firm. The build brings together typography, imagery, practice information and consultation paths.",
+    links: [
+      {
+        label: "View live site",
+        href: "https://akaraiweandassociates.com/",
+        type: "live",
+      },
+    ],
+  },
+  {
+    id: "amadeo",
+    name: "Amadeo Event Center",
+    category: "Hospitality / Website Concept",
+    status: "Concept demo",
+    tagline: "An independent concept for an event venue.",
+    description:
+      "An independent website exploration focused on presenting an event venue through a structured digital experience.",
+    links: [
+      {
+        label: "View demo",
+        href: "https://amadeo-event-center.vercel.app/",
+        type: "demo",
+      },
+    ],
+  },
+];
+
+export type ExperienceEntry = {
+  role: string;
+  company: string;
+  period: string;
+  place: string;
+  summary: string;
+  tags: readonly string[];
+  focus: string;
+  current: boolean;
+};
+
+export const EXPERIENCE: readonly ExperienceEntry[] = [
+  {
+    role: "Developer / Technology Instructor",
+    company: "Bravo Tech Media",
+    period: "Present",
+    place: "Enugu, Nigeria",
     summary:
-      "Leading the platform that unifies an AI co-author with a writing studio. Owning architecture, the motion system and developer experience.",
-    tags: ["AI", "Next.js", "OpenAI", "Product"],
-    stat: { value: 12, suffix: "k", label: "users" },
+      "Website and web application development across frontend and backend, including school websites and digital solutions. I also teach web development and programming, and introduce students to graphic design, Scratch, Tux Paint and responsible AI use through school technology programmes.",
+    tags: ["Web Development", "Programming", "Graphic Design", "AI Literacy"],
+    focus: "Development · Education",
     current: true,
   },
   {
-    role: "Senior Full Stack Developer",
-    company: "Freelance Studio",
-    period: "2022 — 2026",
-    place: "Lagos · Remote",
-    summary:
-      "Delivered 20+ products for schools, restaurants, farms and fintech — from database to delight. Built a motion-and-performance-first internal toolkit.",
-    tags: ["React", "Node.js", "PostgreSQL", "Design Systems"],
-    stat: { value: 20, suffix: "+", label: "products" },
-    current: false,
-  },
-  {
-    role: "Backend Developer",
-    company: "VTU / Fintech Platform",
-    period: "2021 — 2022",
-    place: "Lagos",
-    summary:
-      "Engineered the core wallet ledger, webhook and reconciliation systems for a virtual top-up platform processing over 120k transactions a month.",
-    tags: ["NestJS", "PostgreSQL", "Redis", "Payments"],
-    stat: { value: 120, suffix: "k", label: "txn / mo" },
-    current: false,
-  },
-  {
-    role: "Web Developer",
-    company: "Freelance",
-    period: "2019 — 2021",
+    role: "Co-Founder",
+    company: "PayTitan",
+    period: "Present",
     place: "Remote",
     summary:
-      "Built the first websites and tools for local businesses — learning that performance, clarity and empathy are what make software stick.",
-    tags: ["HTML/CSS", "JavaScript", "PHP", "MySQL"],
-    stat: { value: 15, suffix: "+", label: "sites" },
-    current: false,
+      "Co-founder of PayTitan, an early-stage startup. I'm involved in shaping the product and its development; more details will be added as the work progresses.",
+    tags: ["Startup", "Product", "Development"],
+    focus: "Startup · Product",
+    current: true,
   },
-] as const;
+  {
+    role: "Independent Software Developer",
+    company: "Self-employed",
+    period: "2023 — Present",
+    place: "Enugu · Remote",
+    summary:
+      "Building websites and web applications for different use cases, working across frontend development, backend functionality, database integration and third-party services. My independent work has helped me develop practical engineering skills while learning how to translate requirements into usable software.",
+    tags: ["Frontend", "Backend", "APIs", "AI"],
+    focus: "Client work · Prototypes",
+    current: true,
+  },
+];

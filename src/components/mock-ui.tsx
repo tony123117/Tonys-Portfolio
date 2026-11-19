@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 type MockUIProps = {
-  variant: "dashboard" | "editor" | "menu" | "shop" | "wallet";
+  variant: "dashboard" | "editor" | "menu" | "shop" | "site" | "wallet";
 };
 
 const Block = ({ w = "100%", h = 8, dark = false }: { w?: string; h?: number; dark?: boolean }) => (
@@ -203,11 +203,67 @@ function Shop() {
   );
 }
 
+function Site() {
+  return (
+    <div className="flex h-full w-full flex-col p-5">
+      <div className="mb-4 flex items-center justify-between">
+        <div className="h-3 w-20 rounded-full bg-ink/20" />
+        <div className="hidden items-center gap-2 sm:flex">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-1.5 w-7 rounded-full bg-smoke" />
+          ))}
+        </div>
+        <div className="h-6 w-16 rounded-full bg-ink" />
+      </div>
+
+      <div className="grid flex-1 grid-cols-5 gap-3">
+        <div className="col-span-3 flex flex-col justify-center gap-2">
+          <div className="h-1.5 w-12 rounded-full bg-accent/30" />
+          <div className="h-4 w-[92%] rounded-md bg-ink/85" />
+          <div className="h-4 w-[72%] rounded-md bg-ink/85" />
+          <div className="mt-1 h-1.5 w-[80%] rounded-full bg-smoke" />
+          <div className="h-1.5 w-[62%] rounded-full bg-smoke" />
+          <div className="mt-2 flex gap-1.5">
+            <div className="h-5 w-16 rounded-full bg-ink" />
+            <div className="h-5 w-14 rounded-full border border-smoke bg-white" />
+          </div>
+        </div>
+        <motion.div
+          className="col-span-2 rounded-xl bg-fog"
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="h-full w-full rounded-xl bg-gradient-to-br from-smoke/70 via-fog to-smoke/30" />
+        </motion.div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        {[0, 1, 2].map((i) => (
+          <motion.div
+            key={i}
+            className="rounded-lg border border-smoke bg-white p-2.5"
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.06 }}
+          >
+            <div className="h-3 w-7 rounded-md bg-ink/15" />
+            <div className="mt-1.5 h-1.5 w-10 rounded-full bg-smoke" />
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const VARIANTS = {
   dashboard: Dashboard,
   editor: Editor,
   menu: Menu,
   shop: Shop,
+  site: Site,
   wallet: Wallet,
 } as const;
 

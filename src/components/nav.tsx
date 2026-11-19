@@ -62,7 +62,7 @@ export function Nav() {
             className="flex items-baseline gap-2"
           >
             <span className="font-sans text-[17px] font-medium tracking-tight text-white">
-              Anthony Arum
+              {PROFILE.name}
             </span>
             <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-night-muted/70 sm:inline">
               {PROFILE.role.split("&")[0].trim()}

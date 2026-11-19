@@ -69,7 +69,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
                 animate={{ y: "0%", opacity: 1 }}
                 transition={{ duration: 0.9, ease: EASE, delay: 0.25 }}
               >
-                crafting the experience
+                building practical software
               </motion.p>
             </div>
           </div>

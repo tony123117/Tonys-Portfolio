@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { PROFILE } from "@/lib/data";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -24,32 +25,33 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Anthony Arum — Full Stack Developer & AI Engineer",
+  title: `${PROFILE.name} — ${PROFILE.role}`,
   description:
-    "Portfolio of Anthony Arum — Full Stack Developer, Frontend Engineer, Backend Developer, AI Developer and Technology Instructor. A quiet, editorial digital experience.",
+    "Portfolio of Anthony Arum, a full stack developer and technology instructor based in Enugu, Nigeria. Web development, backend systems, AI and technology education.",
   keywords: [
     "Anthony Arum",
     "Full Stack Developer",
-    "Frontend Engineer",
+    "Frontend Developer",
     "Backend Developer",
     "AI Developer",
+    "Technology Instructor",
     "Portfolio",
     "Next.js",
     "React",
   ],
-  authors: [{ name: "Anthony Arum" }],
-  creator: "Anthony Arum",
+  authors: [{ name: PROFILE.name }],
+  creator: PROFILE.name,
   openGraph: {
-    title: "Anthony Arum — Full Stack Developer & AI Engineer",
+    title: `${PROFILE.name} — ${PROFILE.role}`,
     description:
-      "A quiet, editorial digital experience. Engineering, motion and intelligence.",
+      "Full stack development, AI and technology education from Enugu, Nigeria.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anthony Arum — Full Stack Developer & AI Engineer",
-    description: "A quiet, editorial digital experience.",
+    title: `${PROFILE.name} — ${PROFILE.role}`,
+    description: "Web development, backend systems, AI and technology education.",
   },
 };
 
